@@ -8,9 +8,21 @@ To do this, You need to modify these files:
 - `/front-end/src/stores/product.ts` : line 4 by our IP host
 - `/front-end/src/stores/cart.ts`: line 4 by our IP host
 
+Then, you need to create docker swarm:
+
+```bash
+docker swarm init --advertise-addr IP_OF_YOUR_HOST
+```
+
+You will also need to create the docker newtork if it hasn't been created:
+
+```bash
+docker network create --driver overlay --attachable scapp-net
+```
+
 To deploy applications and services, use the following command at root of the project :
 
-```jsx
+```bash
 make deploy 
 ```
 
